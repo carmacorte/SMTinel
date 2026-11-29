@@ -31,7 +31,7 @@ tests/          Parser tests
 
 | Module | Path | Purpose |
 | --- | --- | --- |
-| Lesson Learned Training | `modules/lesson-learned-training.html` | Local training library, lesson editor, individual evaluations, department and shift coverage, WhatsApp copy, CSV and JSON backup. Includes anonymized educational examples; no central authentication or synchronization. |
+| Lesson Learned Training | `modules/lesson-learned-training.html` | Biblioteca editable, evaluaciones locales, correlación de corridas Yokoten v3 mediante importación HTML, texto para WhatsApp y respaldo JSON. Ejemplos anonimizados; sin sincronización central. |
 | Scheduling Optimizer | `modules/scheduling-optimizer.html` | Sequencing simulator for SMT orders using SPT, EDD, CR, WSPT, family batching, and hybrid priority logic. Includes Gantt view, KPI comparison, tardiness, setup, utilization, and CSV export. |
 
 ## Quick Start
