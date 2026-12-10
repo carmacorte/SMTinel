@@ -81694,17 +81694,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if (root.__SMTINEL_TPR_FI_LOADER_V1__) return;
   root.__SMTINEL_TPR_FI_LOADER_V1__ = true;
 
-  function standaloneRuntime() {
+  function standaloneRuntime(document, window, staticOnly) {
     "use strict";
     if (window.__SMTINEL_TPR_FI_RUNTIME_V1__) return;
     window.__SMTINEL_TPR_FI_RUNTIME_V1__ = true;
 
     var holder = document.getElementById("tpr-fi-body");
     var dataNode = document.getElementById("tprStandaloneData");
-    if (!holder || !dataNode) return;
+    if (!holder) return;
+    if (!dataNode) { holder.textContent="Sin paquete de datos TPR. Vuelve a exportar desde SMTinel con los archivos cargados."; return; }
     var P;
     try { P = JSON.parse(dataNode.textContent || "{}"); }
     catch (err) { holder.textContent = "Failure Intelligence: no fue posible leer la evidencia de Cesium."; return; }
+
+    if (!Array.isArray(P.rows) || !P.rows.length) {
+      holder.innerHTML='<div class="fi-empty"><b>Sin datos de pruebas en este reporte.</b><p>El archivo contiene 0 registros de pruebas y '+((P.repairs&&P.repairs.items||[]).length)+' registros de reparación. No es posible calcular asociaciones históricas.</p><p>Carga los archivos de Cesium y Repair Record en Yield Flow, verifica la BU y el período, y vuelve a exportar el TPR.</p></div>';
+      var emptySelect=document.getElementById("tpr-fi-signature");
+      if(emptySelect){emptySelect.innerHTML='<option value="">Sin datos de pruebas</option>';emptySelect.disabled=true;}
+      window.__SMTINEL_TPR_FI_STATS={status:"no_data",signature:"",failed:0,associated:0,unknown:0,diagnosticCoverage:null};
+      return;
+    }
 
     function t(x) { return String(x == null ? "" : x).trim(); }
     function u(x) { return t(x).toUpperCase(); }
@@ -81727,7 +81736,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         wo:"tprFWo",week:"tprFWeek",station:"tprFArea",shift:"tprFShift",
         line:"tprFLine",search:"tprFSearch",failure:"tprFFailure"};
       var out={};
-      Object.keys(ids).forEach(function(k){var el=document.getElementById(ids[k]);out[k]=el?t(el.value):"";});
+      Object.keys(ids).forEach(function(k){var el=document.getElementById(ids[k]);var initial=(P.filters||{})[k==="station"?"area":k];out[k]=staticOnly?t(initial):el?t(el.value):t(initial);});
       return out;
     }
     var columns=P.columns||[], numeric={};
@@ -81900,6 +81909,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       window.__SMTINEL_TPR_FI_STATS={signature:shortSignature(selected),failed:sum.total,associated:sum.associated,
         unknown:sum.unknown,diagnosticCoverage:sum.total?sum.associated/sum.total:null};
     }
+    if(staticOnly){render();return;}
     select.addEventListener("change",function(){selected=select.value;render();});
     document.addEventListener("change",function(e){if(e.target&&/^tprF(?:From|To|Model|Sku|Wo|Week|Area|Shift|Line|Search|Failure)$/.test(e.target.id||""))render();});
     document.addEventListener("input",function(e){if(e.target&&e.target.id==="tprFSearch")render();});
@@ -81964,12 +81974,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       '<small>First-attempt Cesium failures × timestamp-consistent physical Repair Record evidence · Observational V1/V2</small></div><i>−</i></div>'+
       '<div class="tpr-section-body"><div class="fi-controls"><label for="tpr-fi-signature">SELECTED FAILURE SIGNATURE</label>'+
       '<select id="tpr-fi-signature" aria-label="Selected functional failure signature"></select></div>'+
-      '<div id="tpr-fi-body">Calculando asociaciones históricas...</div></div></section>';
+      '<div id="tpr-fi-body">No se pudo preparar la vista de diagnóstico. Abre el reporte en un navegador con JavaScript para calcular las asociaciones.</div></div></section>';
     html=html.slice(0,pos)+section+html.slice(pos);
     var nav=html.indexOf("</aside>");
     if(nav>=0)html=html.slice(0,nav)+'<a class="tpr-nav" href="#sec-failure-intelligence" title="Failure Intelligence">FI</a>'+html.slice(nav);
+    // Pre-render the same calculation for iOS file previews and JavaScript-disabled readers.
+    try {
+      var snapshot=new DOMParser().parseFromString(html,"text/html");
+      standaloneRuntime(snapshot,{},true);
+      var body=snapshot.getElementById("tpr-fi-body");
+      var picker=snapshot.getElementById("tpr-fi-signature");
+      if(body)html=html.replace(/<div id="tpr-fi-body">[\s\S]*?<\/div>/,function(){return body.outerHTML;});
+      if(picker)html=html.replace(/<select id="tpr-fi-signature"[^>]*>[\s\S]*?<\/select>/,function(){return picker.outerHTML;});
+    } catch(err) { /* Explicit fallback remains visible if snapshot preparation fails. */ }
     var extra='<style id="tpr-fi-style-v1">'+STYLE+'</style>'+
-      '<scr'+'ipt id="tpr-fi-runtime-v1">('+standaloneRuntime.toString()+')();</scr'+'ipt>';
+      '<scr'+'ipt id="tpr-fi-runtime-v1">('+standaloneRuntime.toString()+')(document,window,false);</scr'+'ipt>';
     var last=html.toLowerCase().lastIndexOf("</body>");
     if(last>=0)html=html.slice(0,last)+extra+html.slice(last);
     return html;
