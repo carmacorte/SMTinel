@@ -79633,19 +79633,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 'use strict';
 if(window.__SMTINEL_TP_MACHINE_VISIBLE_V24__)return;
 window.__SMTINEL_TP_MACHINE_VISIBLE_V24__=true;
-var JUMP=String.raw`(function(){
-'use strict';
-function attach(){
- var dest=document.getElementById('tprMachineHomeV24'),node=document.getElementById('tprMachineRuntime');
- if(!dest)return false;
- if(node){dest.textContent='';dest.appendChild(node);dest.setAttribute('data-ready','1');return true}
- return false;
-}
-if(!attach()){
- var count=0;
- var timer=setInterval(function(){if(attach()||++count>40){clearInterval(timer);if(count>40){var e=document.getElementById('tprMachineHomeV24');if(e)e.textContent='No se cargó la matriz Machine × Run Time. Verifica que el archivo se haya generado con datos Cesium y el módulo V24.'}}},250);
-}
-})();`;
+var JUMP="(function(){\n'use strict';\nif(window.__TPR_MACHINE_RUNTIME_V26__)return;\nwindow.__TPR_MACHINE_RUNTIME_V26__=true;\nvar node=document.getElementById('tprStandaloneData'),section=document.getElementById('tprMachineHomeV24');\nif(!section)return;\nsection.textContent='No se encontraron datos de prueba compatibles en este HTML.';\nif(!node)return;\nvar style=document.createElement('style');style.textContent=\"#tprMachineRuntime .tpr-machine-insight{padding:9px 12px;background:#eaf2ed;border-left:3px solid #376a50;font-size:11px;margin:8px 0}#tprMachineRuntime .tpr-machine-drill,#tprMachineClear{background:#fff;border:1px solid #afc8b7;border-radius:5px;padding:5px 9px;color:#264b39;cursor:pointer}#tprMachineRuntime .tpr-machine-controls{position:sticky;top:0;z-index:3;background:#fff;padding:8px 0}#tprMachineRuntime #tprMachineModes{max-height:420px;overflow:auto}#tprMachineRuntime #tprMachineModes .tpr-machine-table{min-width:950px}#tprMachineRuntime{margin:12px 0;border-left:4px solid #315e87;padding:13px;background:#fff}#tprMachineRuntime .tpr-machine-note{font-size:10px;color:#617268;line-height:1.5;margin:5px 0 10px}#tprMachineRuntime .tpr-machine-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}#tprMachineRuntime label{font-size:10px;font-weight:800;color:#294033}#tprMachineRuntime select{margin-left:8px;border:1px solid #c5d4c9;border-radius:7px;background:white;padding:7px;min-width:210px;max-width:420px}#tprMachineStatus{font-size:10px;color:#53685b}#tprMachineRuntime .tpr-machine-table{min-width:1000px;font-size:10px}#tprMachineRuntime .tpr-machine-table th,#tprMachineRuntime .tpr-machine-table td{padding:7px 9px;white-space:nowrap}#tprMachineRuntime details{margin-top:12px}#tprMachineRuntime summary{cursor:pointer;color:#315e87;font-weight:800;font-size:11px}#sec-machine .tpr-section-head small{color:#375568!important}#sec-machine #tprMachineHomeV24{padding:0!important;min-width:0}#sec-machine .tpr-scroll{overflow:auto;max-height:420px}#sec-machine .tpr-machine-controls select{max-width:100%}\";document.head.appendChild(style);\nvar P;try{P=JSON.parse(node.textContent||'{}')}catch(e){return;}\nvar cols=P.columns||[], ci={},dict=P.dict||[],nums={},rows=P.rows||[];\ncols.forEach(function(k,i){ci[k]=i});(P.numeric||[]).forEach(function(k){nums[k]=1});\nfunction v(a,k){var i=ci[k];if(i===undefined)return '';var x=a[i];return nums[k]?x:(P.format==='dict-v1'?(dict[x]||''):(x==null?'':x));}\nfunction t(x){return String(x==null?'':x).trim()}\nfunction u(x){return t(x).toUpperCase()}\nfunction e(x){return t(x).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]})}\nfunction secs(x){\n x=t(x);if(!x)return null;\n var d=x.match(/^(?:(?:12\\/30\\/(?:18|19)?99|(?:18|19)99-12-30)[ T]|(\\d+)\\s*days?,?\\s+)(\\d{1,2}):(\\d{2})(?::(\\d{2}(?:\\.\\d+)?))?$/i);\n if(d)return +d[2]<24&&+d[3]<60&&+(d[4]||0)<60?(+(d[1]||0)*24 + +d[2])*3600+60*d[3]+Number(d[4]||0):null;\n if(/^\\d+(?:\\.\\d+)?$/.test(x))return Number(x);\n if(!/^\\d+:\\d{1,2}(?::\\d{1,2})?(?:\\.\\d+)?$/.test(x))return null;\n var a=x.split(':').map(Number);\n if(a[1]>=60||a[2]>=60)return null;\n return a.length===3?a[0]*3600+a[1]*60+a[2]:a[0]*60+a[1];\n}\nfunction displayTime(x){var s=secs(x);if(s==null)return 'N/D';s=Math.round(s);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}\nfunction bin(z){if(z==null)return 10;var cut=[1800,2700,3000,3600,4500,5400,7200,10800,14400];for(var i=0;i<cut.length;i++){if(z<cut[i])return i;}return 9}\nfunction dur(z){if(z==null)return 'N/D';z=Math.round(z);var m=Math.floor(z/60),s=z%60;return m+':'+String(s).padStart(2,'0')}\nfunction median(a){if(!a.length)return null;a.sort(function(x,y){return x-y});return (a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2}\nfunction pct(a,b){return b?(100*a/b).toFixed(1)+'%':'N/D'}\nvar host=document.createElement('div');host.id='tprMachineRuntime';host.className='tpr-card';\nhost.innerHTML='<div class=\"tpr-card-title\" style=\"font-size:13px\">Machine \u00d7 Run Time \u00b7 First-attempt failure intelligence</div>'+\n '<p class=\"tpr-machine-note\">Fuente: Cesium. Tiempo total de ejecuci\u00f3n del intento, no minuto exacto de ocurrencia del defecto. Conteos por SN \u00fanico y estaci\u00f3n; excluye retest como nueva falla.</p>'+\n '<div class=\"tpr-machine-controls\"><label>M\u00e1quina <select id=\"tprMachineSelect\"><option value=\"ALL\">Todas las m\u00e1quinas</option></select></label><label>Estaci\u00f3n <select id=\"tprMachineStation\"><option value=\"ALL\">Todas las estaciones</option></select></label><label>Modo de falla <select id=\"tprMachineFailureMode\"><option value=\"ALL\">Todos los modos</option></select></label><button type=\"button\" id=\"tprMachineClear\">Limpiar filtros</button><span id=\"tprMachineStatus\"></span></div>'+\n '<div id=\"tprMachineInsights\" aria-live=\"polite\"></div>'+\n '<div id=\"tprMachineModes\" class=\"tpr-scroll\"></div>'+\n '<div id=\"tprMachineMatrix\" class=\"tpr-scroll\"></div>'+\n '<details><summary>Ver evidencia por serial (primer intento fallido)</summary><div id=\"tprMachineEvidence\" class=\"tpr-scroll\"></div></details>';\nsection.replaceChildren(host);section.dataset.ready='1';\nvar modeSel=document.getElementById('tprMachineFailureMode'),machineSel=document.getElementById('tprMachineSelect'),stationSel=document.getElementById('tprMachineStation'),status=document.getElementById('tprMachineStatus');\nvar first={};rows.forEach(function(r){var kind=u(v(r,'kind'));if(kind!=='FAIL'&&kind!=='PASS')return;var st=u(v(r,'station'));if(/DEBUG|REPAIR|REWORK|MRB|SCRAP|\\*/.test(st))return;var key=t(v(r,'logicalKey')||v(r,'logicalUnit')||v(r,'testSn'))+'|'+st;if(!first[key]||Number(v(r,'timeMs'))<Number(v(first[key],'timeMs')))first[key]=r;});\nvar all=Object.keys(first).map(function(k){return first[k]});\nvar modes={};all.forEach(function(r){if(u(v(r,'kind'))==='FAIL'){var f=t(v(r,'failure'))||'UNSPECIFIED FAILURE';modes[f]=(modes[f]||0)+1}});\nObject.keys(modes).sort(function(a,b){return modes[b]-modes[a]||a.localeCompare(b)}).forEach(function(m){var opt=document.createElement('option');opt.value=m;opt.textContent=m+' ('+modes[m]+')';modeSel.appendChild(opt)});\nvar machines={},stations={};all.forEach(function(r){var m=t(v(r,'machine'))||'Sin dato',st=t(v(r,'station'))||'Sin estaci\u00f3n';machines[m]=1;stations[st]=1});\nObject.keys(machines).sort().forEach(function(m){var opt=document.createElement('option');opt.value=m;opt.textContent=m;machineSel.appendChild(opt)});\nObject.keys(stations).sort().forEach(function(st){var opt=document.createElement('option');opt.value=st;opt.textContent=st;stationSel.appendChild(opt)});\nvar lastSig='';\nfunction scope(){var names={from:'tprFFrom',to:'tprFTo',shift:'tprFShift',line:'tprFLine',model:'tprFModel',sku:'tprFSku',wo:'tprFWo',week:'tprFWeek',area:'tprFArea',search:'tprFSearch'};var f={};Object.keys(names).forEach(function(k){var el=document.getElementById(names[k]);f[k]=el?t(el.value):''});return f}\nfunction matches(r,f){var d=t(v(r,'opDate'));if(f.from&&d<f.from)return false;if(f.to&&d>f.to)return false;\n var attrs={shift:'shift',line:'line',model:'model',wo:'wo',week:'week',area:'station'};\n for(var k in attrs){if(f[k]&&f[k]!=='ALL'&&u(v(r,attrs[k]))!==u(f[k]))return false}\n if(f.sku&&f.sku!=='ALL'&&[v(r,'sku'),v(r,'cesiumSku'),v(r,'uutType')].every(function(z){return u(z)!==u(f.sku)}))return false;\n if(f.search){var q=u(f.search),s=['logicalUnit','testSn','parentSn','wo','model','sku','station','machine'].map(function(k){return v(r,k)}).join(' ');if(u(s).indexOf(q)<0)return false}\n return true}\nfunction render(force){var f=scope(),mode=modeSel.value||'ALL',machine=machineSel.value||'ALL',station=stationSel.value||'ALL',sig=JSON.stringify([f,mode,machine,station]);if(!force&&sig===lastSig)return;lastSig=sig;\n var scoped=all.filter(function(r){return matches(r,f)&&(machine==='ALL'||(t(v(r,'machine'))||'Sin dato')===machine)&&(station==='ALL'||(t(v(r,'station'))||'Sin estaci\u00f3n')===station)}),total={},map={},selected=[],missing=0,modeStats={},stationStats={},machineStations={};\n scoped.forEach(function(r){var mach=t(v(r,'machine'))||'Sin dato';var unit=t(v(r,'logicalKey')||v(r,'logicalUnit')||v(r,'testSn'));if(!unit)return;(total[mach]||(total[mach]={}))[unit]=1;\n  if(u(v(r,'kind'))!=='FAIL'||(mode!=='ALL'&&u(v(r,'failure'))!==u(mode)))return;\n  var secs0=secs(v(r,'runTime')),ix=bin(secs0),obj=map[mach]||(map[mach]={bins:Array.from({length:11},function(){return {}}),unique:{},dur:[],attempts:0});\n  obj.bins[ix][unit]=1;obj.unique[unit]=1;obj.attempts++;if(secs0==null)missing++;else obj.dur.push(secs0);selected.push(r);\n  var st=t(v(r,'station'))||'Sin estaci\u00f3n',failure=t(v(r,'failure'))||'UNSPECIFIED FAILURE',ms=machineStations[mach]||(machineStations[mach]={}),s0=ms[st]||(ms[st]={unique:{},modes:{}});s0.unique[unit]=1;s0.modes[failure]=(s0.modes[failure]||0)+1;\n  var sm=stationStats[st]||(stationStats[st]={unique:{},modes:{}});sm.unique[unit]=1;sm.modes[failure]=(sm.modes[failure]||0)+1;\n  var fm=modeStats[failure]||(modeStats[failure]={unique:{},machines:{},stations:{}});fm.unique[unit]=1;fm.machines[mach]=(fm.machines[mach]||0)+1;fm.stations[st]=(fm.stations[st]||0)+1;\n });\n var names=Object.keys(map).sort(function(a,b){return Object.keys(map[b].unique).length-Object.keys(map[a].unique).length||a.localeCompare(b)}),snSet={};selected.forEach(function(r){snSet[t(v(r,'logicalKey')||v(r,'testSn'))]=1});\n status.textContent=Object.keys(snSet).length+' SN con falla \u00b7 '+selected.length+' primeros intentos por estaci\u00f3n \u00b7 '+missing+' sin Run Time';\n var topMachine=names[0],leader=topMachine?map[topMachine]:null,leaderN=leader?Object.keys(leader.unique).length:0;\n var pctLeader=selected.length?(100*leaderN/Object.keys(snSet).length).toFixed(1):'0.0';\n var topStation=Object.keys(stationStats).sort(function(a,b){return Object.keys(stationStats[b].unique).length-Object.keys(stationStats[a].unique).length})[0];\n document.getElementById('tprMachineInsights').innerHTML='<div class=\"tpr-machine-insight\"><b>M\u00e1quina con m\u00e1s SN fallidos:</b> '+e(topMachine||'N/D')+' ('+leaderN+' SN; '+pctLeader+'% de los SN fallidos del filtro). <b>Estaci\u00f3n predominante:</b> '+e(topStation||'N/D')+'. <span>La comparaci\u00f3n es de fallas observadas; revisa FR para normalizar por volumen probado.</span></div>';\n var groups=Object.keys(machineStations).sort(function(a,b){return Object.keys(map[b].unique).length-Object.keys(map[a].unique).length});\n var summary='<h4 style=\"margin:10px 0 5px\">Desglose de fallas por m\u00e1quina, estaci\u00f3n y modo</h4><table class=\"tpr-machine-table\"><thead><tr><th>M\u00e1quina</th><th>Estaci\u00f3n</th><th>SN con falla</th><th>Modos principales (primer intento)</th><th>Acci\u00f3n</th></tr></thead><tbody>';\n groups.forEach(function(m){Object.keys(machineStations[m]).sort(function(a,b){return Object.keys(machineStations[m][b].unique).length-Object.keys(machineStations[m][a].unique).length}).forEach(function(st){var x=machineStations[m][st],top=Object.keys(x.modes).sort(function(a,b){return x.modes[b]-x.modes[a]}).slice(0,5).map(function(f){return e(f)+' ('+x.modes[f]+')'}).join(' \u00b7 ');summary+='<tr><td>'+e(m)+'</td><td>'+e(st)+'</td><td>'+Object.keys(x.unique).length+'</td><td style=\"white-space:normal;min-width:340px\">'+top+'</td><td><button type=\"button\" class=\"tpr-machine-drill\" data-machine=\"'+e(m)+'\" data-station=\"'+e(st)+'\">Filtrar</button></td></tr>'})});\n summary+=groups.length?'':'<tr><td colspan=\"5\">Sin fallas en los filtros seleccionados</td></tr>';summary+='</tbody></table>';\n document.getElementById('tprMachineModes').innerHTML=summary;\n var h='<table class=\"tpr-machine-table\"><thead><tr><th>Machine</th><th>0\u201330 min</th><th>30\u201345 min</th><th>45\u201350 min</th><th>50\u201360 min</th><th>60\u201375 min</th><th>75\u201390 min</th><th>90\u2013120 min</th><th>2\u20133 h</th><th>3\u20134 h</th><th>\u22654 h</th><th>Sin tiempo</th><th>SN \u00fanicos</th><th>Tested SN</th><th>FR</th><th>Mediana (min:s)</th></tr></thead><tbody>';\n var globalMax=0;names.forEach(function(m){map[m].bins.slice(0,10).forEach(function(b){globalMax=Math.max(globalMax,Object.keys(b).length)})});\n names.forEach(function(m){var z=map[m],n=Object.keys(z.unique).length,den=Object.keys(total[m]||{}).length,rowMax=Math.max.apply(Math,z.bins.slice(0,10).map(function(b){return Object.keys(b).length}));h+='<tr><th>'+e(m)+'</th>'+z.bins.map(function(b,ix){var count=Object.keys(b).length,cls=ix<10&&count>0&&count===globalMax?' class=\"tpr-machine-max\"':ix<10&&count>0&&count===rowMax?' class=\"tpr-machine-rowmax\"':'';return '<td'+cls+'>'+count+'</td>'}).join('')+'<td><b>'+n+'</b></td><td>'+den+'</td><td>'+pct(n,den)+'</td><td>'+dur(median(z.dur))+'</td></tr>'});\n h+=names.length?'':'<tr><td colspan=\"15\">No hay primeros intentos fallidos en los filtros actuales.</td></tr>';h+='</tbody></table>';\n document.getElementById('tprMachineMatrix').innerHTML='<div class=\"tpr-machine-legend\"><span class=\"tpr-machine-key-global\">Mayor conteo del filtro</span><span class=\"tpr-machine-key-row\">Mayor conteo por m\u00e1quina</span></div>'+h;\n var ev='<table class=\"tpr-machine-table\"><thead><tr><th>Test SN</th><th>Producto</th><th>Test Area</th><th>Modo de falla</th><th>Machine</th><th>Run Time (h:mm:ss)</th><th>Fecha</th></tr></thead><tbody>';\n selected.slice(0,500).forEach(function(r){ev+='<tr><td>'+e(v(r,'testSn')||v(r,'logicalUnit'))+'</td><td>'+e(v(r,'model'))+'</td><td>'+e(v(r,'station'))+'</td><td>'+e(v(r,'failure'))+'</td><td>'+e(v(r,'machine')||'Sin dato')+'</td><td>'+e(displayTime(v(r,'runTime')))+'</td><td>'+e(v(r,'opDate'))+'</td></tr>'});\n ev+='</tbody></table>'+(selected.length>500?'<p class=\"tpr-machine-note\">Mostrando 500 de '+selected.length+' registros; la matriz incluye todos.</p>':'');\n document.getElementById('tprMachineEvidence').innerHTML=ev;\n}\nmodeSel.addEventListener('change',function(){render(true)});\nmachineSel.addEventListener('change',function(){render(true)});\nstationSel.addEventListener('change',function(){render(true)});\ndocument.getElementById('tprMachineClear').addEventListener('click',function(){machineSel.value='ALL';stationSel.value='ALL';modeSel.value='ALL';render(true)});\ndocument.getElementById('tprMachineModes').addEventListener('click',function(ev){var btn=ev.target.closest('.tpr-machine-drill');if(!btn)return;machineSel.value=btn.getAttribute('data-machine')||'ALL';stationSel.value=btn.getAttribute('data-station')||'ALL';render(true)});\nvar follow=document.getElementById('tprSnMode');if(follow)follow.addEventListener('change',function(){if(follow.value&&modes[follow.value]){modeSel.value=follow.value;render(true)}});\nvar external=document.getElementById('tprFFailure');if(external&&modes[external.value])modeSel.value=external.value;if(external)external.addEventListener('change',function(){if(external.value&&modes[external.value])modeSel.value=external.value;else modeSel.value='ALL';render(true)});\ndocument.addEventListener('change',function(ev){if(ev.target&&/^tprF(?:From|To|Shift|Line|Model|Sku|Wo|Week|Area)$/.test(ev.target.id||''))render(false)},true);\nvar apply=document.getElementById('tprApplyStandalone');if(apply)apply.addEventListener('click',function(){render(false)});\nvar search=document.getElementById('tprFSearch');if(search)search.addEventListener('input',function(){setTimeout(function(){render(false)},350)});\nrender(true);\ndocument.addEventListener('click',function(ev){if(ev.target.closest('#sec-filters'))setTimeout(function(){render(false)},100)});\n})();";
 function enhance(html){
  if(!html||html.indexOf('id="tprStandaloneData"')<0)return html;
  if(html.indexOf('id="sec-machine"')>=0)return html;
@@ -80641,5 +80629,342 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })(window);
 </script>
 <!-- TPR FAILURE INTELLIGENCE V1: END -->
+<style id="smtinel-soft-fusion-v1" data-smtinel-visual-version="8">
+/* SMTinel Soft Fusion V8 — presentation system for the operational UI.
+   Uses the existing theme switch. Semantic status/chart colors retain authority.
+   This replaces Soft Fusion V7; no observer, timer, dependency or data transform. */
+html.smtinel-fusion-soft {
+  --smf-bg:#141914;
+  --smf-surface:#1e251f;
+  --smf-subtle:#252d24;
+  --smf-text:#edf0e7;
+  --smf-muted:#b0bba5;
+  --smf-line:#3d4839;
+  --smf-olive:#a9ba8d;
+  --smf-action:#a9ba8d;
+  --smf-action-ink:#192116;
+  --smf-active:#303c29;
+  --smf-wine:#d99aac;
+  --smf-hero:#273325;
+  --smf-shadow:0 3px 14px rgba(0,0,0,.13);
+  --smf-font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --smf-mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --smtinel-topbar-h:58px;
+}
+html.smtinel-fusion-soft.smtinel-theme-light {
+  --smf-bg:#f5f4ed;
+  --smf-surface:#ffffff;
+  --smf-subtle:#eff1e8;
+  --smf-text:#272b25;
+  --smf-muted:#68715f;
+  --smf-line:#d9dfce;
+  --smf-olive:#5a614b;
+  --smf-action:#5a614b;
+  --smf-action-ink:#ffffff;
+  --smf-active:#e7ebdd;
+  --smf-wine:#843d50;
+  --smf-hero:#3f4937;
+  --smf-shadow:0 3px 14px rgba(42,55,31,.045);
+}
+
+/* App chrome. Existing sidebar widths, collapse rules and module visibility stay authoritative. */
+html.smtinel-fusion-soft body.traceops-premium-shell {
+  background:var(--smf-bg)!important;
+  background-image:none!important;
+  font-family:var(--smf-font)!important;
+  -webkit-font-smoothing:antialiased;
+}
+html.smtinel-fusion-soft body.traceops-premium-shell .main-content {
+  background:transparent!important;background-image:none!important;
+}
+html.smtinel-fusion-soft body.traceops-premium-shell .saas-topbar {
+  background:var(--smf-surface)!important;background-image:none!important;
+  border:0!important;border-bottom:1px solid var(--smf-line)!important;
+  border-radius:0!important;box-shadow:var(--smf-shadow)!important;
+  height:58px!important;min-height:58px!important;padding:7px 18px!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html.smtinel-fusion-soft body.traceops-premium-shell .saas-topbar-title {
+  color:var(--smf-text)!important;-webkit-text-fill-color:var(--smf-text)!important;
+  font-family:var(--smf-font)!important;font-size:17px!important;
+  font-weight:600!important;letter-spacing:-.025em!important;text-shadow:none!important;
+}
+html.smtinel-fusion-soft body.traceops-premium-shell .saas-topbar-subtitle {
+  color:var(--smf-muted)!important;-webkit-text-fill-color:var(--smf-muted)!important;
+  font-size:11px!important;font-weight:400!important;
+}
+html.smtinel-fusion-soft body.traceops-premium-shell .saas-topbar-actions {
+  gap:8px!important;align-items:center!important;
+}
+html.smtinel-fusion-soft body.traceops-premium-shell :is(.saas-menu-btn,.saas-header-btn) {
+  background:var(--smf-surface)!important;background-image:none!important;
+  color:var(--smf-text)!important;border-color:var(--smf-line)!important;
+  border-radius:8px!important;box-shadow:none!important;
+  font-family:var(--smf-font)!important;font-weight:500!important;font-size:12px!important;
+  height:38px!important;min-height:38px!important;padding:0 12px!important;
+}
+html.smtinel-fusion-soft body.traceops-premium-shell .saas-header-btn.primary {
+  background:var(--smf-action)!important;color:var(--smf-action-ink)!important;
+  -webkit-text-fill-color:var(--smf-action-ink)!important;border-color:var(--smf-action)!important;
+}
+html.smtinel-fusion-soft body.traceops-premium-shell .saas-menu-btn {padding:0!important;width:38px!important;}
+
+/* Both legacy and current navigation surfaces receive the same visual vocabulary. */
+html.smtinel-fusion-soft body :is(.sidebar,.smtinel-desktop-sidebar,.smtinel-bottom-nav,.smtinel-more-sheet) {
+  background:var(--smf-surface)!important;background-image:none!important;
+  color:var(--smf-text)!important;border-color:var(--smf-line)!important;
+  box-shadow:var(--smf-shadow)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html.smtinel-fusion-soft body .smtinel-desktop-sidebar {border-radius:12px!important;}
+html.smtinel-fusion-soft body :is(.smtinel-desktop-sidebar,.smtinel-bottom-nav)::before,
+html.smtinel-fusion-soft body .smtinel-desktop-sidebar::after {background:none!important;opacity:0!important;}
+html.smtinel-fusion-soft body :is(.smtinel-side-head,.smtinel-side-group,.smtinel-side-foot,.sidebar-header,.sidebar-section,.sidebar-footer) {
+  background:transparent!important;background-image:none!important;border-color:var(--smf-line)!important;
+}
+html.smtinel-fusion-soft body :is(.smtinel-side-brand strong,.sidebar-brand h2) {
+  color:var(--smf-text)!important;font-family:var(--smf-font)!important;
+  font-weight:600!important;letter-spacing:-.025em!important;
+}
+html.smtinel-fusion-soft body .smtinel-side-brand strong {font-size:17px!important;}
+html.smtinel-fusion-soft body :is(.smtinel-side-brand span,.smtinel-side-foot,.sidebar-footer p) {
+  color:var(--smf-muted)!important;font-size:10px!important;font-weight:400!important;
+}
+html.smtinel-fusion-soft body :is(.smtinel-side-foot span,.sidebar-brand h2 span) {color:var(--smf-wine)!important;}
+html.smtinel-fusion-soft body :is(.smtinel-side-section,.sidebar-section-title) {
+  color:var(--smf-muted)!important;font-size:10px!important;
+  font-weight:500!important;letter-spacing:.08em!important;
+}
+html.smtinel-fusion-soft body :is(.smtinel-side-logo,.smtinel-side-toggle) {
+  background:var(--smf-subtle)!important;background-image:none!important;
+  color:var(--smf-text)!important;border-color:var(--smf-line)!important;
+  border-radius:8px!important;box-shadow:none!important;font-weight:600!important;
+}
+html.smtinel-fusion-soft body :is(.smtinel-side-btn,.sidebar-btn,.smtinel-tab,.smtinel-more-btn) {
+  background:transparent!important;background-image:none!important;color:var(--smf-muted)!important;
+  border-color:transparent!important;border-radius:8px!important;box-shadow:none!important;
+  font-family:var(--smf-font)!important;font-weight:500!important;letter-spacing:0!important;
+  transition:background-color .15s ease,color .15s ease!important;
+}
+html.smtinel-fusion-soft body :is(.smtinel-side-btn,.sidebar-btn) {font-size:13px!important;}
+html.smtinel-fusion-soft body :is(.smtinel-side-btn,.sidebar-btn,.smtinel-tab,.smtinel-more-btn):hover {
+  background:var(--smf-subtle)!important;color:var(--smf-text)!important;transform:none!important;
+}
+html.smtinel-fusion-soft body :is(.smtinel-side-btn,.sidebar-btn,.smtinel-tab,.smtinel-more-btn).active {
+  background:var(--smf-active)!important;color:var(--smf-olive)!important;
+  border-color:transparent!important;box-shadow:none!important;font-weight:600!important;
+}
+html.smtinel-fusion-soft body :is(.smtinel-side-btn,.sidebar-btn).active {box-shadow:inset 2px 0 0 var(--smf-olive)!important;}
+html.smtinel-fusion-soft body :is(.smtinel-side-btn,.sidebar-btn)::before {background:none!important;}
+html.smtinel-fusion-soft body .smtinel-side-btn.active::after {background:var(--smf-olive)!important;box-shadow:none!important;width:2px!important;}
+html.smtinel-fusion-soft body .smtinel-tab.active::after {background:var(--smf-olive)!important;box-shadow:none!important;}
+html.smtinel-fusion-soft body :is(.smtinel-side-ico,.smtinel-tab-icon,.smtinel-side-btn.active .smtinel-side-ico) {color:inherit!important;}
+
+/* Explicit hooks on Yield Flow prevent visual rules from catching unrelated data cells. */
+html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header {
+  background:var(--smf-surface)!important;background-image:none!important;
+  border:1px solid var(--smf-line)!important;border-left:3px solid var(--smf-wine)!important;
+  border-radius:10px!important;box-shadow:var(--smf-shadow)!important;
+  color:var(--smf-text)!important;padding:18px 20px!important;gap:18px!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header .smf-yield-title {
+  color:var(--smf-text)!important;-webkit-text-fill-color:var(--smf-text)!important;
+  font-family:var(--smf-font)!important;font-weight:600!important;line-height:1.2!important;font-size:26px!important;
+  letter-spacing:-.035em!important;text-shadow:none!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header .smf-yield-context > span {
+  color:var(--smf-muted)!important;-webkit-text-fill-color:var(--smf-muted)!important;
+  background:var(--smf-subtle)!important;border:1px solid var(--smf-line)!important;
+  border-radius:6px!important;font-size:11px!important;font-weight:500!important;
+  padding:6px 9px!important;line-height:1.4!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header .smf-yield-context > button,
+html.smtinel-fusion-soft body #yieldflow-section .smf-import-panel .smf-panel-head button {
+  color:var(--smf-action-ink)!important;-webkit-text-fill-color:var(--smf-action-ink)!important;
+  background:var(--smf-action)!important;border:1px solid var(--smf-action)!important;
+  border-radius:8px!important;padding:9px 14px!important;font-size:13px!important;
+  font-weight:600!important;box-shadow:none!important;min-height:38px!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header button:disabled,
+html.smtinel-fusion-soft body #yieldflow-section .smf-import-panel button:disabled {opacity:.6!important;}
+html.smtinel-fusion-soft body #yieldflow-section :is(.smf-import-panel,.smf-yield-filters,.smf-yield-kpis,.smf-weeks-panel) {
+  background:var(--smf-surface)!important;background-image:none!important;
+  border:1px solid var(--smf-line)!important;border-radius:10px!important;
+  box-shadow:var(--smf-shadow)!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-panel-head {
+  background:var(--smf-subtle)!important;background-image:none!important;
+  border-color:var(--smf-line)!important;padding:14px 18px!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-panel-head > div > div:first-child {
+  color:var(--smf-text)!important;font-size:14px!important;font-weight:600!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-panel-head > div > div + div {
+  color:var(--smf-muted)!important;font-size:11px!important;font-weight:400!important;line-height:1.5!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-yield-filters .smf-panel-head button {
+  background:var(--smf-surface)!important;color:var(--smf-olive)!important;
+  border:1px solid var(--smf-line)!important;border-radius:8px!important;
+  font-size:12px!important;font-weight:500!important;min-height:36px!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-filter-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 16px!important;padding:18px!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-filter-field {
+  color:var(--smf-muted)!important;font-family:var(--smf-font)!important;
+  font-size:11px!important;font-weight:500!important;letter-spacing:.02em!important;
+  text-transform:none!important;gap:7px!important;min-width:0!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-filter-field :is(input,select) {
+  background:var(--smf-surface)!important;color:var(--smf-text)!important;
+  border:1px solid var(--smf-line)!important;border-radius:8px!important;
+  height:40px!important;min-height:40px!important;width:100%!important;min-width:0!important;
+  font-family:var(--smf-font)!important;font-size:13px!important;font-weight:400!important;
+  box-shadow:none!important;box-sizing:border-box!important;
+  color-scheme:dark;
+}
+html.smtinel-fusion-soft.smtinel-theme-light body #yieldflow-section .smf-filter-field :is(input,select) {color-scheme:light;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-filter-field input::placeholder {color:var(--smf-muted)!important;opacity:1!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-filter-field input[placeholder="SN / barcode"] {font-family:var(--smf-mono)!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-filter-field :is(input,select):focus {
+  outline:2px solid var(--smf-olive)!important;outline-offset:2px!important;border-color:var(--smf-olive)!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-weeks-panel {padding:14px 18px!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-weeks-panel > div:first-child > span {color:var(--smf-muted)!important;font-weight:500!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-week-pill {
+  background:var(--smf-surface)!important;color:var(--smf-muted)!important;
+  border:1px solid var(--smf-line)!important;border-radius:7px!important;
+  font:500 12px/1.4 var(--smf-font)!important;min-height:36px!important;
+  box-shadow:none!important;padding:7px 12px!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-week-pill.active {
+  background:var(--smf-active)!important;color:var(--smf-olive)!important;border-color:var(--smf-olive)!important;
+}
+
+/* KPI values keep their calculations, denominators and semantic colors. */
+html.smtinel-fusion-soft body #yieldflow-section .smf-clean-kpi {
+  background:var(--smf-hero)!important;background-image:none!important;
+  border-color:var(--smf-line)!important;padding:24px!important;gap:14px!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-clean-kpi > div[style*="radial-gradient"] {opacity:0!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-kpi-label {
+  font-family:var(--smf-font)!important;font-size:11px!important;
+  font-weight:500!important;letter-spacing:.065em!important;line-height:1.5!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-clean-kpi .smf-kpi-label {
+  color:#dce6cf!important;-webkit-text-fill-color:#dce6cf!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-clean-value {
+  font-family:var(--smf-font)!important;font-size:58px!important;font-weight:600!important;
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  letter-spacing:-.05em!important;line-height:1!important;font-variant-numeric:tabular-nums;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-clean-base {color:#e5ecdc!important;gap:8px!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-clean-base span {
+  color:#e5ecdc!important;-webkit-text-fill-color:#e5ecdc!important;
+  font-weight:500!important;font-variant-numeric:tabular-nums;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-clean-base span:nth-child(2) {font-size:12px!important;opacity:1!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-clean-base span:last-child {font-size:10px!important;text-transform:none!important;letter-spacing:0!important;opacity:1!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-kpi-number {
+  font-family:var(--smf-font)!important;font-weight:600!important;
+  font-variant-numeric:tabular-nums;letter-spacing:-.035em!important;line-height:1.1!important;
+}
+html.smtinel-fusion-soft body #yieldflow-section .smf-kpi-detail-grid {border-color:var(--smf-line)!important;}
+html.smtinel-fusion-soft body #yieldflow-section .smf-kpi-detail-grid > div {border-color:var(--smf-line)!important;}
+
+/* Common neutral surfaces and typography. No blanket recoloring of charts, badges or cells. */
+html.smtinel-fusion-soft body :is(#yieldflow-section,#results-section,#boardimpact-section) :is(.tcard,.pf-card,.traceops-panel,.traceops-kpi-card,.traceops-focus-side-panel,.traceops-focus-metric-card),
+html.smtinel-fusion-soft body :is(.smt-exec-kpi,.smt-exec-panel) {
+  border-radius:10px!important;border-color:var(--smf-line)!important;box-shadow:var(--smf-shadow)!important;
+}
+html.smtinel-fusion-soft body :is(.smt-exec-kpi-value,.traceops-kpi-value,.pf-stat-val,.kval) {
+  font-family:var(--smf-font)!important;font-weight:600!important;font-variant-numeric:tabular-nums;letter-spacing:-.025em!important;
+}
+html.smtinel-fusion-soft body :is(.traceops-kpi-label,.smt-exec-kpi-label) {
+  font-family:var(--smf-font)!important;font-weight:500!important;font-size:11px!important;letter-spacing:.045em!important;
+}
+html.smtinel-fusion-soft body :is(#yieldflow-section,#boardimpact-section,#results-section) :is(.thdr h3,.pf-hdr h3,.traceops-panel-title) {font-weight:600!important;letter-spacing:-.02em!important;}
+html.smtinel-fusion-soft body :is(#yieldflow-section,#boardimpact-section) .tscroll th {
+  font-family:var(--smf-font)!important;font-size:11px!important;font-weight:600!important;
+  letter-spacing:.015em!important;line-height:1.4!important;padding:10px 12px!important;
+}
+html.smtinel-fusion-soft body :is(#yieldflow-section,#boardimpact-section) .tscroll td {
+  font-family:var(--smf-font)!important;font-size:12px!important;line-height:1.45!important;
+  padding:9px 12px!important;font-variant-numeric:tabular-nums;
+}
+html.smtinel-fusion-soft body :is(#yieldflow-section,#boardimpact-section) .tscroll :is(td[style*="monospace"],td code) {font-family:var(--smf-mono)!important;}
+html.smtinel-fusion-soft body #exportcenter-section :is(.report-preview-head,.export-action-panel) {
+  border-radius:10px!important;border-color:var(--smf-line)!important;box-shadow:var(--smf-shadow)!important;
+}
+html.smtinel-fusion-soft body :is(.smtinel-side-btn,.smtinel-side-toggle,.smtinel-tab,.saas-header-btn,.smf-week-pill):focus-visible {
+  outline:2px solid var(--smf-olive)!important;outline-offset:2px!important;
+}
+
+@media(max-width:1100px) {
+  html.smtinel-fusion-soft body #yieldflow-section .smf-filter-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header {grid-template-columns:minmax(0,1fr)!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-yield-context {justify-content:flex-start!important;}
+}
+@media(max-width:760px) {
+  html.smtinel-fusion-soft body.traceops-premium-shell .saas-topbar {padding:7px 12px!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-filter-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:14px!important;gap:13px!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header {padding:16px!important;gap:13px!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-yield-title {font-size:22px!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header .smf-yield-title {font-size:22px!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-filter-field :is(input,select) {font-size:16px!important;height:44px!important;min-height:44px!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-clean-kpi {padding:22px!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-clean-value {font-size:50px!important;}
+  html.smtinel-fusion-soft body .smtinel-tab {font-size:10px!important;}
+}
+@media(max-width:440px) {
+  html.smtinel-fusion-soft body #yieldflow-section .smf-filter-grid {grid-template-columns:minmax(0,1fr)!important;}
+  html.smtinel-fusion-soft body #yieldflow-section .smf-yield-header .smf-yield-context {gap:6px!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html.smtinel-fusion-soft body :is(.smtinel-side-btn,.sidebar-btn,.smtinel-tab,.saas-header-btn,.smf-week-pill) {transition:none!important;}
+}
+
+</style>
+<style id="smtinel-theme-control-contrast">
+/* Keep the foreground and Chromium text fill paired across theme switches. */
+html.smtinel-fusion-soft[data-smtinel-theme] body #yieldflow-section :is(.smf-week-pill,.smf-yield-filters .smf-panel-head button,.smf-filter-field input,.smf-filter-field select) {
+  color:var(--smf-text)!important;
+  -webkit-text-fill-color:var(--smf-text)!important;
+  background:var(--smf-surface)!important;
+}
+html.smtinel-fusion-soft[data-smtinel-theme] body #yieldflow-section :is(.smf-week-pill.active,.smf-week-pill:hover,.smf-yield-filters .smf-panel-head button:hover) {
+  color:var(--smf-action-ink)!important;
+  -webkit-text-fill-color:var(--smf-action-ink)!important;
+  background:var(--smf-action)!important;
+}
+html.smtinel-fusion-soft[data-smtinel-theme] body #boardimpact-section > div:first-child button {
+  background:#fff!important;color:#253421!important;-webkit-text-fill-color:#253421!important;
+  border:1px solid #bcc8b6!important;
+}
+html.smtinel-fusion-soft[data-smtinel-theme] body #boardimpact-section > div:first-child button:hover {
+  background:#e7ebdd!important;
+}
+html.smtinel-fusion-soft body #emailPreview[data-tp-pending="1"] > div {
+  background:#182019!important;border-color:#54654e!important;
+}
+html.smtinel-fusion-soft body #emailPreview[data-tp-pending="1"] > div,
+html.smtinel-fusion-soft body #emailPreview[data-tp-pending="1"] > div :is(b,p,small) {
+  color:#f0f4ee!important;-webkit-text-fill-color:#f0f4ee!important;
+}
+html.smtinel-fusion-soft[data-smtinel-theme="dark"] body #boardimpact-section.boardimpact-glass-full > div[style*="grid-template-columns"] > div[style*="min-height: 92px"] {
+  background:var(--smf-surface)!important;border-color:var(--smf-line)!important;
+}
+html.smtinel-fusion-soft[data-smtinel-theme="dark"] body #boardimpact-section.boardimpact-glass-full > div[style*="grid-template-columns"] > div[style*="min-height: 92px"] > div:last-child > :is(:first-child,:last-child) {
+  color:var(--smf-muted)!important;-webkit-text-fill-color:var(--smf-muted)!important;
+}
+html.smtinel-fusion-soft[data-smtinel-theme] body #yieldflow-section > .smf-yield-header:first-child {
+  background:var(--smf-hero)!important;
+  background-image:none!important;
+}
+html.smtinel-fusion-soft[data-smtinel-theme] body #yieldflow-section > .smf-yield-header:first-child .smf-yield-title {
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+</style>
 </body>
 </html>
