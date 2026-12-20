@@ -186,6 +186,21 @@
     ensureMobileParentStyles();
     mount(frame);
   }
+  // Manufacturing Atlas is a separate read-only module; the dock link is its only shell integration.
+  function ensureAtlasEntry(nav){
+    var atlas=document.getElementById('smtinelManufacturingAtlasEntry');
+    if(!atlas){
+      atlas=document.createElement('a');
+      atlas.id='smtinelManufacturingAtlasEntry';
+      atlas.href='./manufacturing-atlas.html';
+      atlas.target='_blank';
+      atlas.rel='noopener';
+      atlas.className='smtinel-tab';
+      atlas.setAttribute('aria-label','Abrir Manufacturing Atlas en otra pestaña');
+      atlas.innerHTML='<span class="smtinel-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14M6 9h3M15 9h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span>Atlas</span>';
+    }
+    if(atlas.parentElement!==nav)nav.appendChild(atlas);
+  }
   // Place the independent 8D Studio entry inside SMTinel's generated dock.
   function ensureStudioEntry(){
     var link=document.getElementById('smtinel8dStudioEntry');
@@ -198,10 +213,10 @@
     if(!style){
       style=document.createElement('style');
       style.id='smtinel8dDockEntryStyles';
-      style.textContent='html body .smtinel-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}html body .smtinel-bottom-nav .smtinel-tab{min-width:0!important;padding-left:2px!important;padding-right:2px!important}html body .smtinel-bottom-nav .smtinel-tab span:last-child{font-size:clamp(8px,2.5vw,11px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}';
+      style.textContent='html body .smtinel-bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr))!important}html body .smtinel-bottom-nav .smtinel-tab{min-width:0!important;padding-left:2px!important;padding-right:2px!important}html body .smtinel-bottom-nav .smtinel-tab span:last-child{font-size:clamp(8px,2.5vw,11px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}';
       (document.head||document.documentElement).appendChild(style);
     }
-    if(link&&link.parentElement===nav)return;
+    if(link&&link.parentElement===nav){ensureAtlasEntry(nav);return;}
     if(!link){
       link=document.createElement('a');
       link.id='smtinel8dStudioEntry';
@@ -215,6 +230,7 @@
       link.innerHTML='<span class="smtinel-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/></svg></span><span>8D Studio</span>';
     }
     nav.appendChild(link);
+    ensureAtlasEntry(nav);
   }
   var studioDockObserver=new MutationObserver(ensureStudioEntry);
   studioDockObserver.observe(document.documentElement,{childList:true,subtree:true});

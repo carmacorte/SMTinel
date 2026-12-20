@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMTiNEL · Manufacturing Atlas</title>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{color-scheme:light;--ink:#192820;--muted:#53655b;--green:#245c47;--line:#d7dfd6;--paper:#fff;--bg:#f0f3ee;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button,a,input,select{outline-offset:3px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}a{color:var(--green)}header{background:#183d30;color:white;padding:20px max(20px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:#dbe9df;text-decoration:none;font-size:14px;white-space:nowrap}header b{font-size:19px;letter-spacing:-.04em}header small{display:block;color:#bed1c4;margin-top:3px}main{max-width:1080px;margin:auto;padding:25px 20px 64px}h1{font-size:clamp(26px,5vw,42px);letter-spacing:-.055em;line-height:1.05;margin:0 0 7px}p{line-height:1.55;margin:0 0 10px}.sub{color:var(--muted);font-size:14px}.toolbar{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;margin:22px 0 12px;align-items:end}.toolbar label{display:grid;gap:5px;font-size:12px;font-weight:700}.toolbar input,.toolbar select{width:100%;min-width:0;border:1px solid var(--line);background:white;border-radius:10px;padding:11px;color:var(--ink)}.toolbar button,.secondary{border:1px solid var(--line);background:white;color:var(--green);border-radius:10px;padding:11px 14px;font-weight:700}.filters{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.filters input{vertical-align:middle;accent-color:var(--green)}#message{padding:10px 0;color:var(--muted);font-size:13px}#message.error{color:#a2252e}.track{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,4fr) minmax(70px,1fr);align-items:center;gap:12px;margin-top:14px}.side{border:1px solid var(--line);border-radius:15px;background:#e0e7df;color:var(--muted);text-align:left;min-height:155px;padding:12px;overflow:hidden;opacity:.76}.side:disabled{visibility:hidden}.side span{display:block;font-size:11px;margin-bottom:10px}.side strong{display:block;font-size:13px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.active{background:#fff;border:1px solid #c9d6cb;border-radius:22px;box-shadow:0 12px 28px #183d3010;overflow:hidden}.cover{background:linear-gradient(142deg,#183d30,#315f4d);padding:22px;color:white;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}.cover-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:#d6e7d8}.cover h2{font-size:clamp(20px,3vw,28px);line-height:1.2;margin:0;overflow-wrap:anywhere;letter-spacing:-.02em}.cover p{margin:0;color:#e8f0e8;font-size:13px;overflow-wrap:anywhere}.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{border:1px solid #ffffff55;padding:4px 8px;border-radius:6px;color:white;font-size:11px;overflow-wrap:anywhere}.tabs{display:flex;overflow:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}.tabs button{flex:1 0 auto;border:0;background:white;padding:13px 12px;font-size:12px;color:var(--muted);font-weight:700;border-bottom:3px solid transparent}.tabs button[aria-selected=true]{color:var(--green);border-bottom-color:var(--green)}#detail{padding:19px;min-height:190px;overflow-wrap:anywhere}.field{margin-bottom:15px}.field:last-child{margin:0}.field h3{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 4px}.field p{font-size:14px;white-space:pre-wrap;margin:0}.record{padding:13px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}.record b{display:block;font-size:13px;color:var(--green);margin-bottom:8px}.player{display:flex;align-items:center;justify-content:center;gap:15px;margin:17px 0}.player button{border:1px solid var(--line);width:45px;height:45px;border-radius:50%;background:white;font-size:21px;color:var(--green);line-height:1}.player button.active-btn{background:var(--green);color:white;border-color:var(--green)}.player output{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);min-width:55px;text-align:center}.progress{height:4px;background:#d5ded4;border-radius:10px;overflow:hidden;max-width:460px;margin:0 auto 22px}.progress div{background:var(--green);height:100%;width:0;transition:width .2s}.library{background:#fff;border-radius:15px;border:1px solid var(--line);padding:15px}.library h2{font-size:17px;margin:0 0 8px}.library button{width:100%;display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid #eef0ed;padding:12px 7px}.library button[aria-current=true]{background:#eaf1eb;border-radius:7px;color:var(--green)}.library button:last-child{border-bottom:0}.library small{color:var(--muted);display:block;font-size:11px;margin-top:3px;overflow-wrap:anywhere}.library strong{font-size:14px;overflow-wrap:anywhere}.library .status{font-size:11px;align-self:center;color:var(--muted)}.source{margin-top:22px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}#atlas[hidden]{display:none}@media(max-width:620px){header{padding:16px}main{padding:20px 12px 48px}.toolbar{grid-template-columns:1fr 1fr}.toolbar label:first-child{grid-column:1/-1}.track{grid-template-columns:minmax(0,1fr)}.side{display:none}.cover{padding:17px;min-height:180px}#detail{padding:15px}.library{padding:10px}.tabs button{padding:12px 9px}.cover h2{font-size:21px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><b>SMTiNEL · ATLAS</b><small>Back to the Basics</small></div><a href="./index.html">← SMTiNEL</a></header>
+<main>
+<h1>Manufacturing Atlas</h1><p class="sub">Casos, lecciones aprendidas y acciones de Yokoten, en una sola biblioteca.</p>
+<div class="toolbar"><label>Buscar conocimiento<input id="search" type="search" placeholder="Producto, referencia, defecto, acción…"></label><label>Producto<select id="product"><option value="">Todos</option></select></label><button id="reload" type="button">Actualizar</button></div>
+<div class="filters"><label><input type="checkbox" id="history"> Incluir registros inactivos</label><span id="counts"></span></div>
+<p id="message" role="status" aria-live="polite">Cargando Yokoten Knowledge…</p>
+<section id="atlas" hidden>
+<div class="track"><button type="button" class="side" id="previewPrev" aria-label="Caso anterior"></button><article class="active" aria-label="Ficha actual"><div class="cover" id="cover"></div><div class="tabs" role="tablist" aria-label="Detalle de conocimiento" id="tabs"></div><div id="detail" role="tabpanel" tabindex="0"></div></article><button type="button" class="side" id="previewNext" aria-label="Caso siguiente"></button></div>
+<div class="player"><button type="button" id="prev" aria-label="Anterior">‹</button><output id="position" aria-live="polite"></output><button type="button" class="active-btn" id="next" aria-label="Siguiente">›</button></div><div class="progress" aria-hidden="true"><div id="progress"></div></div>
+<div class="library"><h2>Biblioteca de casos</h2><div id="playlist"></div></div>
+</section>
+<p class="source" id="source">Fuente: SMTinel_Yokoten_Knowledge_DB.xlsx · Findings + Actions. Datos de solo lectura. Los estados del archivo no constituyen aprobación automática ni cierre de una investigación.</p>
+</main>
+<script id="atlas-core">
+(function(root){'use strict';
+const t=v=>String(v==null?'':v).trim();
+const normalize=v=>t(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const key=v=>t(v).toUpperCase();
+const active=v=>['Y','YES','SI','SÍ','TRUE','1'].includes(key(v));
+const read=(r,k)=>t(r[k]);
+function build(findings,actions){
+  const grouped=new Map();
+  for(const a of actions){const id=key(a['Finding ID']);if(!id||!read(a,'Action ID'))continue;if(!grouped.has(id))grouped.set(id,[]);grouped.get(id).push(a);}
+  const ids=new Set();const rows=[];
+  for(const f of findings){const id=read(f,'Finding ID');if(!id)continue;if(ids.has(key(id)))throw new Error('Finding ID duplicado: '+id);ids.add(key(id));rows.push({id,source:f,actions:grouped.get(key(id))||[],product:read(f,'Product'),active:active(f.Active)});}
+  return rows;
+}
+function filter(rows,options){const q=normalize(options.query);const terms=q.split(/\s+/).filter(Boolean);return rows.filter(r=>{if(!options.history&&!r.active)return false;if(options.product&&r.product!==options.product)return false;const text=normalize(Object.values(r.source).join(' ')+' '+r.actions.filter(a=>options.history||active(a.Active)).map(a=>Object.values(a).join(' ')).join(' '));return terms.every(x=>text.includes(x));});}
+function title(r){return read(r.source,'Finding')||r.id;}
+function parseWorkbook(XLSX,bytes){const w=XLSX.read(bytes,{type:'array',sheets:['Findings','Actions']});for(const [n,cols] of [['Findings',['Finding ID','Finding','Active']],['Actions',['Action ID','Finding ID','Action','Active']]]){if(!w.Sheets[n])throw new Error('Falta la hoja '+n);const head=XLSX.utils.sheet_to_json(w.Sheets[n],{header:1,range:0,blankrows:false})[0]||[];if(cols.some(c=>!head.includes(c)))throw new Error('Columnas requeridas ausentes en '+n);}
+return build(XLSX.utils.sheet_to_json(w.Sheets.Findings,{defval:'',raw:false}),XLSX.utils.sheet_to_json(w.Sheets.Actions,{defval:'',raw:false}));}
+root.SMTinelAtlasCore={build,filter,title,active,parseWorkbook};
+})(typeof window==='undefined'?globalThis:window);
+</script>
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id),core=window.SMTinelAtlasCore;
+const path='./SMTinel_Yokoten_Knowledge_DB.xlsx';let all=[],visible=[],index=0,tab=0,generation=0,loaded=false;
+const tabs=['Hallazgo','Control y prevención','Acciones','Trazabilidad'];
+const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n;};
+function addField(parent,label,value){const s=el('div',null,'field');s.append(el('h3',label),el('p',String(value||'No registrado')));parent.append(s);}
+function apply(){const last=visible[index]?.id;visible=core.filter(all,{query:$('search').value,product:$('product').value,history:$('history').checked});index=Math.max(0,visible.findIndex(r=>r.id===last));render();}
+function move(n){if(n<0||n>=visible.length)return;index=n;tab=0;render();}
+function render(){
+  $('counts').textContent=loaded?`${visible.length} visibles · ${all.filter(x=>x.active).length} activos · ${all.length} registrados`:'';
+  $('atlas').hidden=!visible.length;if(!visible.length){if(loaded)$('message').textContent='No hay casos que coincidan con los filtros.';return;}
+  $('message').textContent='';const r=visible[index],f=r.source;const cover=$('cover');cover.replaceChildren();
+  const meta=el('div',null,'cover-meta');meta.append(el('span',r.id),el('span',r.active?'Activo en Knowledge':'Histórico / inactivo'));cover.append(meta,el('h2',core.title(r)));
+  const pills=el('div',null,'pills');for(const val of [f.Product,f['Part Number'],f.RefDes,f.Rev,f.Line,f.Severity])if(val)pills.append(el('span',val,'pill'));cover.append(pills);
+  const tabbar=$('tabs');tabbar.replaceChildren();tabs.forEach((name,i)=>{const b=el('button',name);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===tab));b.setAttribute('aria-controls','detail');b.id='atlas-tab-'+i;b.addEventListener('click',()=>{tab=i;renderDetail();updateTabs();});tabbar.append(b);});
+  const preview=(id,i,label)=>{const b=$(id);b.replaceChildren();b.disabled=i<0||i>=visible.length;if(!b.disabled){b.append(el('span',label),el('strong',core.title(visible[i])));} };preview('previewPrev',index-1,'Anterior');preview('previewNext',index+1,'Siguiente');
+  $('prev').disabled=index===0;$('next').disabled=index===visible.length-1;$('position').textContent=`${index+1} / ${visible.length}`;$('progress').style.width=((index+1)/visible.length*100)+'%';
+  const list=$('playlist');list.replaceChildren();visible.forEach((item,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-current',String(i===index));const info=el('div');info.append(el('strong',core.title(item)),el('small',[item.id,item.product,item.source.RefDes].filter(Boolean).join(' · ')));b.append(info,el('span',item.active?(item.source.Status||'Activo'):'Inactivo','status'));b.addEventListener('click',()=>{move(i);$('cover').scrollIntoView({block:'nearest'});});list.append(b);});
+  renderDetail();updateTabs();
+}
+function updateTabs(){for(const b of $('tabs').children)b.setAttribute('aria-selected',String(b.id==='atlas-tab-'+tab));$('detail').setAttribute('aria-labelledby','atlas-tab-'+tab);}
+function renderDetail(){const r=visible[index];if(!r)return;const f=r.source,d=$('detail');d.replaceChildren();
+  if(tab===0){addField(d,'Hallazgo documentado',f.Finding);addField(d,'Característica crítica',f['Critical Characteristic']);addField(d,'Estado y severidad',[f.Status,f.Severity].filter(Boolean).join(' · '));}
+  if(tab===1){addField(d,'Característica crítica',f['Critical Characteristic']);addField(d,'Requisito de control / Migration Gate',f['Migration Gate']);}
+  if(tab===2){const actions=r.actions.filter(a=>$('history').checked||core.active(a.Active));if(!actions.length)addField(d,'Acciones vinculadas','No hay acciones visibles para este Finding ID.');for(const a of actions){const card=el('div',null,'record');card.append(el('b',a['Action ID']+' · '+(a.Status||'Sin estado')+(!core.active(a.Active)?' · Inactiva':'')));addField(card,'Acción',a.Action);addField(card,'Responsable / fecha',[a.Owner,a['Due Date']].filter(Boolean).join(' · '));if(a['Closure Note'])addField(card,'Nota de cierre',a['Closure Note']);if(a['Evidence Link'])addField(card,'Referencia de evidencia',a['Evidence Link']);d.append(card);}}
+  if(tab===3){for(const k of ['Finding ID','Scope','Product','Part Number','Component CPN','RefDes','Rev','Line','Source','8D / LL Link','Owner','Active'])addField(d,k,f[k]);}
+}
+async function load(){const id=++generation;loaded=false;all=[];visible=[];index=tab=0;render();$('message').className='';$('message').textContent='Cargando Yokoten Knowledge…';$('reload').disabled=true;try{if(!window.XLSX)throw new Error('No se cargó el lector Excel. Revisa la conexión e intenta nuevamente.');const response=await fetch(path,{cache:'no-store',credentials:'same-origin'});if(!response.ok)throw new Error('No se pudo leer el Excel del repositorio (HTTP '+response.status+').');const bytes=await response.arrayBuffer();if(id!==generation)return;all=core.parseWorkbook(window.XLSX,bytes);loaded=true;const selected=$('product').value;$('product').replaceChildren(new Option('Todos',''));Array.from(new Set(all.map(x=>x.product).filter(Boolean))).sort().forEach(x=>$('product').add(new Option(x,x)));if(Array.from($('product').options).some(o=>o.value===selected))$('product').value=selected;apply();}catch(e){if(id!==generation)return;$('message').className='error';$('message').textContent=e.message||'No se pudo cargar Yokoten Knowledge.';}finally{if(id===generation)$('reload').disabled=false;}}
+$('search').addEventListener('input',()=>{tab=0;apply();});$('product').addEventListener('change',()=>{tab=0;apply();});$('history').addEventListener('change',()=>{tab=0;apply();});$('reload').addEventListener('click',load);
+for(const b of ['prev','previewPrev'])$(b).addEventListener('click',()=>move(index-1));for(const b of ['next','previewNext'])$(b).addEventListener('click',()=>move(index+1));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,[role=tab]'))return;if(e.key==='ArrowLeft')move(index-1);if(e.key==='ArrowRight')move(index+1);});
+window.addEventListener('DOMContentLoaded',load,{once:true});
+})();
+</script>
+</body></html>
