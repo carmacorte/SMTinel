@@ -1,0 +1,9 @@
+# Opt-in Quality Hyperteam workflow
+
+For quality investigations, use the installed Hyperteam, 8D Analyzer, and QP | EDCS skills when applicable. Read the installed current skill, not a fork of its instructions. Registry roles are logical assignments; an AI runtime may use specialists only when authorized and available, otherwise work sequentially and disclose that limitation.
+
+1. Coordinator establishes one scope, task queue with unique task IDs, owner, input, expected output and acceptance check. Split populations before assigning work. Keep run files in ignored `data/quality_governance/`, never in this public repository.
+2. Specialists return a case-linked handoff with task ID, sender, receiver, status (ready/blocked), evidence IDs, findings, gaps and next owner. Missing evidence is blocked or explicitly pending; never promote correlation to confirmed cause.
+3. Review by Validation, separate from the drafting role. Use the installed 8D Analyzer rubric (eight 0–5 dimensions) and the mandatory checks in gate.py; QP/DFM work requires applicable domain checks separately. If independent review is unavailable, mark pending. At most two revision rounds, then escalate.
+4. The coordinator consolidates the report and records a specific human approval for release/disposition, shared-data change or merge. Review and approval must be regenerated after any package change. The CLI verifies record consistency only; it does not authenticate or perform actions. A positive result is not an authorization to release a board or waive a customer requirement.
+5. Run dry tests before adopting changed rules; see README. Keep a weekly review of defects, edits, retries and slow steps; propose no more than three changes, request approval, rerun tests, record decisions. Never silently alter the official FPY engine, the current UI, or source data.

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "skills": {
+    "manufacturing-quality-hyperteam": {"role": "coordinator", "status": "external_skill"},
+    "smtinel-8d-analyzer": {"role": "rcca", "status": "external_skill"},
+    "smtinel-qp-edcs": {"role": "test_quality", "status": "external_skill"}
+  },
+  "roles": {
+    "coordinator": {"inputs": ["case scope", "authorized evidence"], "output": "task queue and population split", "sources": ["pipeline_orchestrator.py", "schemas/event_schema.py"]},
+    "traceability": {"inputs": ["serial genealogy", "route history"], "output": "ownership and genealogy evidence", "sources": ["board-impact-model-fix.js", "schemas/event_schema.py"]},
+    "sfc_mes": {"inputs": ["authorized SFC records"], "output": "serial existence and route", "sources": ["board-impact-model-fix.js"]},
+    "process": {"inputs": ["process route", "inspection evidence"], "output": "occurrence and escape hypotheses", "sources": ["storage/incident_memory.py", "correlation/timeline_builder.py"]},
+    "test_quality": {"inputs": ["first attempts", "repair records", "metric scope"], "output": "symptom and diagnosis reconciliation", "sources": ["modules/tpr-failure-intelligence.js", "tools/inject_tpr_failure_intelligence.py", "product-improvement-context-adapter.js"]},
+    "data_analyst": {"inputs": ["population and denominators"], "output": "population split and exposure", "sources": ["product-improvement-context-adapter.js", "sentinel/severity_engine.py"]},
+    "rcca": {"inputs": ["accepted handoffs"], "output": "D1-D8 draft and actions", "sources": ["8d-studio.html", "services/8d-converter/README.md"]},
+    "knowledge_dfm": {"inputs": ["approved lessons", "BOM", "placement geometry"], "output": "similarity and preventive recommendations", "sources": ["manufacturing-atlas.html", "SMTinel_Yokoten_Knowledge_DB.xlsx", "board-impact-model-fix.js"], "status": "DFM predictive engine planned; Atlas exists"},
+    "validation": {"inputs": ["draft", "source evidence", "rubric"], "output": "independent review and blockers", "sources": ["tests/manufacturing_atlas.cjs", "tests/yokoten_mobile_export.cjs"]},
+    "documentation": {"inputs": ["reviewed draft"], "output": "report or handoff package", "sources": ["8d-studio.html", "services/8d-converter/README.md"]}
+  }
+}
