@@ -11,7 +11,7 @@ Select a station to link evidence: source, locator, finding and status. Manually
 The workspace JSON is NOT the Python gate package; use the existing `quality_governance/gate.py` with its documented package contract for formal record checks. Actual authorized approval remains separate. Roles and rubric are aligned with the existing registry/skills; this module does not invoke those external skills.
 
 ### Navigation
-The module is linked from the home-v2 dashboard and can open directly using its path. The optional `tools/inject_quality_governance.py` embeds an idempotent More Modules launcher into the monolithic index for local/full deployments (it only changes a marked script block). Run before distributing the full index; the large public index is not replaced in this PR. Portable distributions must include the entire module directory. 
+The module is linked from the home-v2 dashboard, the main SMTiNEL mobile dock (Quality), and the desktop navigation (Quality Governance). The latter two open a separate tab to preserve the current dashboard and its loaded ZIP data; they do not transfer that data. The optional `tools/inject_quality_governance.py` embeds an idempotent More Modules launcher into the monolithic index for local/full deployments (it only changes a marked script block). Run before distributing the full index; the large public index is not replaced in this PR. Portable distributions must include the entire module directory. 
 
 ### Tests
 `node --test tests/quality_governance_ui.cjs`
