@@ -201,11 +201,31 @@
     }
     if(atlas.parentElement!==nav)nav.appendChild(atlas);
   }
+  // Quality Governance uses the existing navigation shell; keep the dashboard tab alive.
+  function ensureQualityGovernanceEntry(nav){
+    var href='./modules/quality-governance/index.html';
+    var icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4-3.3 7.4-8 9-4.7-1.6-8-5-8-9V7zM8.5 12l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function place(parent,id,cls,iconCls,label,labelCls){
+      var link=document.getElementById(id);
+      if(!parent){if(link)link.remove();return;}
+      if(!link){
+        link=document.createElement('a');link.id=id;link.href=href;
+        link.target='_blank';link.rel='noopener';link.className=cls;
+        link.title='Quality Governance';
+        link.setAttribute('aria-label','Abrir Quality Governance en otra pestaña');
+        link.innerHTML='<span class="'+iconCls+'">'+icon+'</span><span class="'+labelCls+'">'+label+'</span>';
+      }
+      if(link.parentElement!==parent)parent.appendChild(link);
+    }
+    place(nav,'smtinelQualityGovernanceDockEntry','smtinel-tab','smtinel-tab-icon','Quality','');
+    place(document.querySelector('#smtinel-desktop-sidebar .smtinel-side-group'),'smtinelQualityGovernanceSideEntry','smtinel-side-btn','smtinel-side-ico','Quality Governance','smtinel-side-label');
+  }
   // Place the independent 8D Studio entry inside SMTinel's generated dock.
   function ensureStudioEntry(){
     var link=document.getElementById('smtinel8dStudioEntry');
     var nav=document.querySelector('.smtinel-bottom-nav');
     if(!nav){
+      ensureQualityGovernanceEntry(null);
       if(link)link.remove();
       return;
     }
@@ -213,10 +233,10 @@
     if(!style){
       style=document.createElement('style');
       style.id='smtinel8dDockEntryStyles';
-      style.textContent='html body .smtinel-bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr))!important}html body .smtinel-bottom-nav .smtinel-tab{min-width:0!important;padding-left:2px!important;padding-right:2px!important}html body .smtinel-bottom-nav .smtinel-tab span:last-child{font-size:clamp(8px,2.5vw,11px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}';
+      style.textContent='html body .smtinel-bottom-nav{grid-template-columns:repeat(8,minmax(0,1fr))!important}html body .smtinel-bottom-nav .smtinel-tab{min-width:0!important;padding-left:2px!important;padding-right:2px!important}html body .smtinel-bottom-nav .smtinel-tab span:last-child{font-size:clamp(8px,2.5vw,11px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}#smtinelQualityGovernanceDockEntry,#smtinelQualityGovernanceSideEntry{text-decoration:none!important}';
       (document.head||document.documentElement).appendChild(style);
     }
-    if(link&&link.parentElement===nav){ensureAtlasEntry(nav);return;}
+    if(link&&link.parentElement===nav){ensureAtlasEntry(nav);ensureQualityGovernanceEntry(nav);return;}
     if(!link){
       link=document.createElement('a');
       link.id='smtinel8dStudioEntry';
@@ -231,6 +251,7 @@
     }
     nav.appendChild(link);
     ensureAtlasEntry(nav);
+    ensureQualityGovernanceEntry(nav);
   }
   var studioDockObserver=new MutationObserver(ensureStudioEntry);
   studioDockObserver.observe(document.documentElement,{childList:true,subtree:true});
