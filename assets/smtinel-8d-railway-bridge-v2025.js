@@ -201,6 +201,67 @@
     }
     if(atlas.parentElement!==nav)nav.appendChild(atlas);
   }
+  // Embedded Quality workspace; no case/ZIP data crosses this boundary.
+  var qgWorkspace=null;
+  function currentQualityTheme(){return document.documentElement.getAttribute('data-smtinel-theme')==='dark'?'dark':'light';}
+  function syncQualityTheme(){
+    if(!qgWorkspace)return;
+    var theme=currentQualityTheme();
+    qgWorkspace.panel.style.background=theme==='dark'?'#151b16':'#f3f5f2';
+    qgWorkspace.bar.style.background=theme==='dark'?'#222a23':'#f3f5f2';
+    qgWorkspace.bar.style.color=theme==='dark'?'#f1f5ee':'#182018';
+    qgWorkspace.close.style.color=theme==='dark'?'#f1f5ee':'#182018';
+    if(qgWorkspace.frame.contentWindow)qgWorkspace.frame.contentWindow.postMessage({type:'smtinel:qg-theme',theme:theme},window.location.origin);
+  }
+  function positionQualityWorkspace(){
+    if(!qgWorkspace||qgWorkspace.panel.hidden)return;
+    var dock=document.querySelector('.smtinel-bottom-nav'),side=document.getElementById('smtinel-desktop-sidebar');
+    var dr=dock&&dock.getBoundingClientRect(),sr=side&&side.getBoundingClientRect();
+    var bottom=dr&&dr.width>0&&dr.height>0?Math.max(0,window.innerHeight-dr.top+4):0;
+    var left=sr&&sr.width>0&&sr.height>0&&sr.right>0?Math.max(0,sr.right):0;
+    qgWorkspace.panel.style.left=left+'px';qgWorkspace.panel.style.bottom=bottom+'px';
+  }
+  function markQualityWorkspace(open){
+    ['smtinelQualityGovernanceDockEntry','smtinelQualityGovernanceSideEntry'].forEach(function(id){
+      var a=document.getElementById(id);if(!a)return;
+      if(open){a.setAttribute('aria-current','page');a.classList.add('active');}
+      else{a.removeAttribute('aria-current');a.classList.remove('active');}
+    });
+  }
+  function closeQualityWorkspace(){
+    if(!qgWorkspace)return;
+    qgWorkspace.panel.hidden=true;qgWorkspace.panel.style.display='none';markQualityWorkspace(false);
+    if(qgWorkspace.trigger&&qgWorkspace.trigger.isConnected)qgWorkspace.trigger.focus();
+  }
+  function openQualityWorkspace(e){
+    // Preserve native open-in-new-tab modifiers, and portable file:// behavior.
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!/^https?:$/.test(window.location.protocol))return;
+    e.preventDefault();
+    if(!qgWorkspace){
+      var panel=document.createElement('section');panel.id='smtinelQualityWorkspace';panel.setAttribute('aria-label','Quality Governance');
+      panel.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;flex-direction:column;overflow:hidden;background:#f3f5f2;';
+      var bar=document.createElement('div');bar.style.cssText='flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid #81927855;font-family:Inter,system-ui,sans-serif;font-weight:800;';
+      var brand=document.createElement('span');brand.textContent='SMTinel · Quality';
+      var close=document.createElement('button');close.type='button';close.textContent='← Volver';close.style.cssText='border:1px solid #81927866;border-radius:999px;padding:8px 14px;background:transparent;font:inherit;cursor:pointer;';close.addEventListener('click',closeQualityWorkspace);
+      bar.appendChild(brand);bar.appendChild(close);
+      var frame=document.createElement('iframe');frame.title='Quality Governance';frame.style.cssText='display:block;border:0;width:100%;min-height:0;flex:1 1 auto;background:transparent;';
+      frame.src='./modules/quality-governance/index.html?embedded=1&theme='+currentQualityTheme();
+      frame.addEventListener('load',syncQualityTheme);
+      panel.appendChild(bar);panel.appendChild(frame);document.body.appendChild(panel);
+      qgWorkspace={panel:panel,bar:bar,close:close,frame:frame,trigger:e.currentTarget};
+      window.addEventListener('resize',positionQualityWorkspace);
+      new MutationObserver(syncQualityTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-smtinel-theme']});
+      document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&qgWorkspace&&!qgWorkspace.panel.hidden)closeQualityWorkspace();});
+      document.addEventListener('click',function(ev){
+        if(!qgWorkspace||qgWorkspace.panel.hidden)return;
+        var a=ev.target&&ev.target.closest&&ev.target.closest('.smtinel-bottom-nav a,.smtinel-bottom-nav button,#smtinel-desktop-sidebar a,#smtinel-desktop-sidebar button');
+        if(a&&a.id!=='smtinelQualityGovernanceDockEntry'&&a.id!=='smtinelQualityGovernanceSideEntry')closeQualityWorkspace();
+      },true);
+    }
+    qgWorkspace.trigger=e.currentTarget;
+    qgWorkspace.panel.hidden=false;qgWorkspace.panel.style.display='flex';
+    positionQualityWorkspace();syncQualityTheme();markQualityWorkspace(true);qgWorkspace.close.focus();
+  }
   // Quality Governance uses the existing navigation shell; keep the dashboard tab alive.
   function ensureQualityGovernanceEntry(nav){
     var href='./modules/quality-governance/index.html';
@@ -212,13 +273,16 @@
         link=document.createElement('a');link.id=id;link.href=href;
         link.target='_blank';link.rel='noopener';link.className=cls;
         link.title='Quality Governance';
-        link.setAttribute('aria-label','Abrir Quality Governance en otra pestaña');
+        link.setAttribute('aria-label','Abrir Quality Governance');
+        link.addEventListener('click',openQualityWorkspace);
         link.innerHTML='<span class="'+iconCls+'">'+icon+'</span><span class="'+labelCls+'">'+label+'</span>';
       }
       if(link.parentElement!==parent)parent.appendChild(link);
+      if(qgWorkspace&&!qgWorkspace.panel.hidden){if(link.getAttribute('aria-current')!=='page')link.setAttribute('aria-current','page');link.classList.add('active');}
     }
     place(nav,'smtinelQualityGovernanceDockEntry','smtinel-tab','smtinel-tab-icon','Quality','');
     place(document.querySelector('#smtinel-desktop-sidebar .smtinel-side-group'),'smtinelQualityGovernanceSideEntry','smtinel-side-btn','smtinel-side-ico','Quality Governance','smtinel-side-label');
+    positionQualityWorkspace();
   }
   // Place the independent 8D Studio entry inside SMTinel's generated dock.
   function ensureStudioEntry(){
